@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="tests" thread-count="5">
+
+	<listeners>
+		<listener class-name="utls.Listeners"></listener>
+		<listener class-name="utils.RetryAnalyzer"></listener>
+	</listeners>
+
+	<test thread-count="5" name="Test">
+		<classes>
+			<class name="tests.HomeTest" />
+			<class name="baseClass.BaseClass" />
+		</classes>
+	</test>
+
+
+	<test thread-count="5" name="Test">
+		<parameter name="browser" value="edge"></parameter>
+		<parameter name="url" value="amazon.in"></parameter>
+		<groups>
+			<run>
+				<include name="smoke"></include>
+				<exclude name="reg"></exclude>
+			</run>
+		</groups>
+		<classes>
+			<class name="tests.HomeTest" />
+			<class name="baseClass.BaseClass" />
+		</classes>
+	</test> <!--
+	Test -->
+</suite> <!--
+Suite -->
